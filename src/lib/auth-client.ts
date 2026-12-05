@@ -9,7 +9,10 @@
 import { jwtClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
-export const authClient = createAuthClient({ plugins: [jwtClient()] });
+export const authClient = createAuthClient({
+	plugins: [jwtClient()],
+	// baseURL: "https://m49a8-shobuj-circle-server.vercel.app/",
+});
 
 export const { signIn, signUp, signOut, updateUser, useSession } =
 	createAuthClient();

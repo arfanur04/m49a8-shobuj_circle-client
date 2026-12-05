@@ -2,8 +2,6 @@ import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
-import { nextCookies } from "better-auth/next-js";
-import { APIError, createAuthMiddleware } from "better-auth/api";
 
 const client = new MongoClient(process.env.BETTER_AUTH_DB_URL as string);
 const db = client.db("m49a8-shobuj_circle");
@@ -12,7 +10,7 @@ export const auth = betterAuth({
 	emailAndPassword: {
 		enabled: true,
 	},
-	baseURL: process.env.BETTER_AUTH_URL,
+	baseURL: process.env.BETTER_AUTH_URL as string,
 	socialProviders: {
 		google: {
 			clientId: process.env.BETTER_AUTH_GOOGLE_CLIENT_ID as string,
@@ -27,28 +25,30 @@ export const auth = betterAuth({
 		client,
 	}),
 	trustedOrigins: [
-		"http://localhost:5000",
 		"http://localhost:3000",
+		"http://localhost:5000",
 		"http://localhost:8000",
+		"https://m49a8-shobuj-circle-client.vercel.app/",
+		"https://m49a8-shobuj-circle-server.vercel.app/",
 		"https://*.vercel.app",
 	],
-	hooks: {
-		before: createAuthMiddleware(async (ctx) => {
-			if (ctx.path !== "/sign-up/email") return;
-			const password = String(ctx.body?.password ?? "");
-			if (
-				!/[A-Z]/.test(password) ||
-				!/[a-z]/.test(password) ||
-				password.length < 6
-			) {
-				throw new APIError("BAD_REQUEST", {
-					message:
-						"Password needs 6+ characters with uppercase and lowercase letters.",
-				});
-			}
-		}),
-	},
-	plugins: [jwt(), nextCookies()],
+	// hooks: {
+	// 	before: createAuthMiddleware(async (ctx) => {
+	// 		if (ctx.path !== "/sign-up/email") return;
+	// 		const password = String(ctx.body?.password ?? "");
+	// 		if (
+	// 			!/[A-Z]/.test(password) ||
+	// 			!/[a-z]/.test(password) ||
+	// 			password.length < 6
+	// 		) {
+	// 			throw new APIError("BAD_REQUEST", {
+	// 				message:
+	// 					"Password needs 6+ characters with uppercase and lowercase letters.",
+	// 			});
+	// 		}
+	// 	}),
+	// },
+	plugins: [jwt()],
 
 	session: {
 		cookieCache: {
