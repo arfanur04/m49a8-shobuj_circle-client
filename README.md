@@ -2,7 +2,7 @@
 
 A community-driven social development events platform where neighbours can **create**, **join** and **track** service events such as cleanups, tree plantations and donation drives.
 
-- **Live site:** `https://m49a8-shobuj-circle-client.vercel.app`
+- **Live site:** <https://m49a8-shobuj-circle-client.vercel.app>
 - **Client repository:** <https://github.com/arfanur04/m49a8-shobuj_circle-client>
 - **Server repository:** <https://github.com/arfanur04/m49a8-shobuj_circle-server>
 
