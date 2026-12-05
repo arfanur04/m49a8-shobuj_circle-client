@@ -96,6 +96,16 @@ export default function Home() {
 			</PageSection>
 
 			<PageSection
+				title="Recently completed"
+				intro="The six most recent past events."
+			>
+				<EventList
+					path="/events?past=true&limit=6"
+					empty="No past events yet."
+				/>
+			</PageSection>
+
+			<PageSection
 				title="Moments of service"
 				intro="The kinds of work our circle gathers for."
 			>
