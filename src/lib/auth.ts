@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { jwt } from "better-auth/plugins";
 
 const client = new MongoClient(process.env.BETTER_AUTH_DB_URL as string);
 const db = client.db("m49a8-shobuj_circle");
@@ -24,8 +25,18 @@ export const auth = betterAuth({
 		client,
 	}),
 	trustedOrigins: [
+		"http://localhost:5000",
 		"http://localhost:3000",
 		"http://localhost:8000",
 		"https://*.vercel.app",
 	],
+	plugins: [jwt()],
+
+	session: {
+		cookieCache: {
+			enabled: true,
+			strategy: "jwt",
+			maxAge: 7 * 24 * 60 * 60, // 7 days
+		},
+	},
 });
