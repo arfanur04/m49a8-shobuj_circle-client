@@ -1,14 +1,14 @@
-import Link from "next/link";
 import { FaLeaf } from "react-icons/fa6";
+import ScrollTopLink from "./ScrollTopLink";
 
 const Logo = () => {
 	return (
-		<Link
+		<ScrollTopLink
 			href="/"
 			className="flex items-center gap-2 text-lg sm:text-xl font-bold font-display text-[#1f6b43] pl-0"
 		>
 			<FaLeaf aria-hidden /> Shobuj Circle
-		</Link>
+		</ScrollTopLink>
 	);
 };
 
