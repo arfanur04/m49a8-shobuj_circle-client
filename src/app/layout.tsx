@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import { Providers } from "./providers";
 import Footer from "@/components/Footer";
+import WelcomeToast from "@/components/WelcomeToast";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 			<body className="flex flex-col min-h-full">
 				<Providers>
 					<Header />
+					<WelcomeToast />
 					<main className="flex-1 w-11/12 mx-auto max-w-7xl">{children}</main>
 					<Footer />
 				</Providers>

@@ -8,6 +8,7 @@ import { failure, success } from "@/lib/toast";
 import LinkButton from "./LinkButton";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import Image from "next/image";
 
 const links = [
 	{ href: "/", label: "Home" },
@@ -92,13 +93,18 @@ export default function Header() {
 												size="sm"
 												color="accent"
 											>
-												<Avatar.Image
-													src={user.image ?? undefined}
-													alt={user.name}
-												/>
-												<Avatar.Fallback>
-													{user.name.slice(0, 2).toUpperCase()}
-												</Avatar.Fallback>
+												{user.image ? (
+													<Image
+														alt="avater"
+														src={user?.image}
+														width={200}
+														height={200}
+													/>
+												) : (
+													<Avatar.Fallback>
+														{user.name.slice(0, 2).toUpperCase()}
+													</Avatar.Fallback>
+												)}
 											</Avatar>
 										</Dropdown.Trigger>
 										<Dropdown.Popover placement="bottom end">

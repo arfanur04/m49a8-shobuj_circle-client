@@ -1,10 +1,39 @@
 @import "tailwindcss";
 @import "@heroui/styles";
+@custom-variant dark (&:is(.dark *));
 
 html {
 	scrollbar-gutter: stable;
 	scrollbar-width: thin;
 	scroll-behavior: smooth;
+}
+
+:root,
+.light {
+	--background: #f7f6ef;
+	--foreground: #1d2b1f;
+	--accent: #1f6b43;
+	--accent-foreground: #ffffff;
+}
+.dark {
+	--background: #0f1712;
+	--foreground: #e8efe6;
+	--accent: #7bc47f;
+	--accent-foreground: #0f1712;
+}
+
+@theme {
+	--font-display: Georgia, "Times New Roman", serif;
+}
+
+.heading {
+	@apply text-3xl font-bold font-display text-accent md:text-4xl;
+}
+/* .container-page {
+	@apply w-full mx-auto max-w-7xl;
+} */
+.card-grid {
+	@apply grid gap-6 auto-rows-fr sm:grid-cols-2 lg:grid-cols-3;
 }
 
 @utility bb {
