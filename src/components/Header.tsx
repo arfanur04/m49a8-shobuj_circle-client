@@ -8,7 +8,6 @@ import { failure, success } from "@/lib/toast";
 import LinkButton from "./LinkButton";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
-import Image from "next/image";
 
 const links = [
 	{ href: "/", label: "Home" },
