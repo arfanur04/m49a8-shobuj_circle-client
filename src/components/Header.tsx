@@ -93,18 +93,18 @@ export default function Header() {
 												size="sm"
 												color="accent"
 											>
-												{user.image ? (
-													<Image
-														alt="avater"
-														src={user?.image}
-														width={200}
-														height={200}
+												<Avatar
+													size="sm"
+													color="accent"
+												>
+													<Avatar.Image
+														src={user.image ?? undefined}
+														alt={user.name}
 													/>
-												) : (
 													<Avatar.Fallback>
 														{user.name.slice(0, 2).toUpperCase()}
 													</Avatar.Fallback>
-												)}
+												</Avatar>
 											</Avatar>
 										</Dropdown.Trigger>
 										<Dropdown.Popover placement="bottom end">
